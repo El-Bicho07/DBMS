@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* small helper so card utilities in templates align with requested design */
+.card { }
+
+body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }

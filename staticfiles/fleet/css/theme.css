@@ -1,0 +1,66 @@
+/* Professional Minimalistic Theme */
+body {
+    background: #f9fbfd !important;
+    color: #283046;
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Override Bootstrap navbar */
+.navbar.navbar-dark.bg-primary {
+    background: #ffffff !important;
+    box-shadow: 0 1px 4px rgba(40, 48, 70, 0.04);
+    border-bottom: 1px solid #ecedf1;
+    padding: 0.75rem 2rem;
+}
+
+.navbar.navbar-dark .navbar-brand,
+.navbar.navbar-dark .nav-link {
+    color: #283046 !important;
+}
+
+.navbar.navbar-dark .nav-link:hover {
+    color: #3279e5 !important;
+}
+
+.card {
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #e3e7ee;
+    box-shadow: 0 2px 8px rgba(40, 48, 70, 0.03);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 16px rgba(40, 48, 70, 0.06);
+}
+
+.table-hover tbody tr:hover {
+    background: #f0f4fa !important;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.badge {
+    font-size: 0.95em;
+    background: #eef2fa;
+    color: #2b3a55;
+    border-radius: 6px;
+    padding: 0.28em 0.7em;
+    font-weight: 500;
+}
+
+.alert {
+    background: #eaf1fb !important;
+    border-left: 4px solid #3279e5 !important;
+    color: #283046 !important;
+    opacity: 0.95;
+    padding: 1em 1.5em;
+    margin-bottom: 1.2em;
+    border-radius: 6px;
+    transition: opacity 0.3s ease;
+    font-size: 1em;
+}

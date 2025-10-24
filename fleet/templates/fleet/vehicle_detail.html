@@ -1,0 +1,53 @@
+{% extends 'fleet/base.html' %}
+{% block content %}
+<div class="page-header">
+  <h1>Vehicle: {{ vehicle.registration_number }}</h1>
+  <div class="small-muted">{{ vehicle.vehicle_make }} {{ vehicle.vehicle_model }} • {{ vehicle.year }}</div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <p class="mb-1"><strong>Status:</strong>
+      {% if vehicle.status == 'Active' %}
+        <span class="badge bg-success">{{ vehicle.status }}</span>
+      {% elif vehicle.status == 'Under Repair' %}
+        <span class="badge bg-danger">{{ vehicle.status }}</span>
+      {% else %}
+        <span class="badge bg-secondary">{{ vehicle.status }}</span>
+      {% endif %}
+    </p>
+    <p class="mb-0"><strong>Total Maintenance Cost:</strong> ₹{{ total_cost }}</p>
+    {% if service_due %}
+      <p class="mt-2"><span class="badge bg-warning">Service Due on {{ next_date }}</span></p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <h4 class="px-3 py-3 mb-0">Service History</h4>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead><tr><th>Date</th><th>Type</th><th>Mechanic</th><th>Cost</th><th>Parts</th></tr></thead>
+        <tbody>
+          {% for s in service_history %}
+          <tr>
+            <td>{{ s.service_date }}</td>
+            <td>{{ s.service_type }}</td>
+            <td>{{ s.mechanic }}</td>
+            <td>₹{{ s.cost }}</td>
+            <td>
+              {% for sp in s.servicepart_set.all %}
+                {{ sp.part.part_name }} x{{ sp.quantity }} (₹{{ sp.total_cost }})<br>
+              {% empty %} - {% endfor %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5">No service history.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'fleet/base.html' %}
+{% block content %}
+<div class="page-header">
+  <h1>Mechanics</h1>
+  <a class="btn btn-primary" href="{% url 'fleet:mechanic_add' %}">Add Mechanic</a>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Specialization</th><th>Services</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for m in mechanics %}
+          <tr>
+            <td>{{ m.name }}</td>
+            <td>{{ m.email }}</td>
+            <td>{{ m.phone }}</td>
+            <td>{{ m.specialization }}</td>
+            <td>{{ m.get_total_services }}</td>
+            <td>
+              <a href="{% url 'fleet:mechanic_edit' m.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              <a href="{% url 'fleet:mechanic_delete' m.pk %}" class="btn btn-sm btn-outline-danger confirm-delete">Delete</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6">No mechanics found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

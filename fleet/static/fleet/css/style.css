@@ -1,0 +1,325 @@
+/* Professional Minimalistic Theme
+   - Lightweight, neutral palette
+   - Clear typography and spacing
+   - Minimal shadows and subtle accents
+*/
+
+:root {
+     /* Page background: subtle off-white with a hint of cool blue
+         change --bg-start / --bg-end to tune the look */
+     --bg-start: #eaf4ff; /* very light blue */
+     --bg-end: #f3f6f9; /* soft, non-white page background */
+    --surface: #ffffff;
+    --muted: #6b7380;
+    --text: #1f2b3a;
+    /* Brand / accent color — change this to tune the look */
+    --accent: #2f6fe4; /* primary blue */
+    --accent-600: #265fcc; /* slightly darker for hover */
+    --accent-weak: rgba(47,111,228,0.08);
+    --navbar-bg: rgba(47,111,228,0.12); /* stronger tinted navbar */
+    --card-header-bg: rgba(47,111,228,0.03); /* subtle card header tint */
+    --table-head-bg: rgba(47,111,228,0.04);
+    --border: #e6e9ef;
+    --radius: 8px;
+    --max-width: 1200px;
+}
+
+/* Reset and base */
+* { box-sizing: border-box; }
+html,body { height: 100%; }
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+    /* subtle vertical gradient to give depth while keeping a light feel */
+    background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+}
+
+.container { max-width: var(--max-width); }
+
+/* Navbar */
+.navbar {
+    /* use a subtle tinted navbar so the site shows color without being loud */
+    background: var(--navbar-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    box-shadow: 0 1px 0 rgba(30,40,50,0.02);
+}
+.navbar .navbar-brand {
+    font-weight: 700;
+    color: var(--accent) !important;
+    letter-spacing: -0.2px;
+}
+.navbar .nav-link {
+    color: var(--muted) !important;
+    margin-left: .6rem;
+}
+.navbar .nav-link:hover, .navbar .nav-link:focus {
+    color: var(--accent-600) !important;
+}
+
+/* Make the right-side user links subtle but clickable */
+.navbar .navbar-text, .navbar .nav-item .nav-link { color: var(--muted) !important; }
+
+/* Stronger overrides in case Bootstrap utility classes like `bg-primary` or `navbar-dark` are present
+   These use higher specificity and !important so the minimal theme shows up immediately. */
+.navbar.bg-primary, .navbar.navbar-dark.bg-primary {
+    background-color: var(--navbar-bg) !important;
+}
+.navbar.navbar-dark .nav-link,
+.navbar.navbar-dark .navbar-brand {
+    color: var(--muted) !important;
+}
+.navbar.navbar-dark .nav-link:hover,
+.navbar.navbar-dark .navbar-brand:hover {
+    color: var(--accent-600) !important;
+}
+
+/* Stronger overrides in case Bootstrap utility classes like `bg-primary` or `navbar-dark` are present
+   These use higher specificity and !important so the minimal theme shows up immediately. */
+.navbar.bg-primary, .navbar.navbar-dark.bg-primary {
+    background-color: var(--surface) !important;
+}
+.navbar.navbar-dark .nav-link,
+.navbar.navbar-dark .navbar-brand {
+    color: var(--muted) !important;
+}
+.navbar.navbar-dark .nav-link:hover,
+.navbar.navbar-dark .navbar-brand:hover {
+    color: var(--text) !important;
+}
+
+/* Cards */
+/* Default card appearance */
+.card {
+    background: var(--surface);
+    /* soft outline so cards read as separate surfaces */
+    border: 1px solid rgba(31,43,58,0.04);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 220ms cubic-bezier(.2,.9,.2,1), transform 220ms cubic-bezier(.2,.9,.2,1), border-color 220ms ease;
+}
+.card:focus, .card:hover {
+    box-shadow: 0 12px 30px rgba(31,43,58,0.06);
+    transform: translateY(-4px);
+    border-color: rgba(31,43,58,0.06);
+}
+
+/* Card body/footer spacing helpers */
+.card .card-body { padding: 1.25rem; }
+.card .card-footer { border-top: 1px solid var(--border); padding: .75rem 1.25rem; background: transparent; }
+
+/* Accent-left variant: useful to highlight a card without changing layout */
+.card--accent-left { border-left: 4px solid var(--accent); }
+.card--accent-left:hover { border-left-color: var(--accent-600); }
+
+/* Compact card for small inline widgets */
+.card--compact { padding: .75rem; }
+
+/* Colorful card variant: subtle accent background using brand color */
+.card--colorful {
+    background: linear-gradient(180deg, rgba(47,111,228,0.06), rgba(255,255,255,0.7));
+    border: 1px solid rgba(47,111,228,0.08);
+}
+.card--colorful .card-body { background: transparent; }
+.card--colorful h3, .card--colorful h2, .card--colorful .card-title-accent { color: var(--accent-600); }
+
+/* Slight accent shadow for colorful cards */
+.card--colorful:focus, .card--colorful:hover {
+    box-shadow: 0 18px 36px rgba(47,111,228,0.06);
+    transform: translateY(-4px);
+}
+
+/* Search/filter card variant - larger padding and subtle inner shadow */
+.card--search {
+    padding: 1.5rem 1.75rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(31,43,58,0.03) inset;
+}
+
+/* Table container card to better frame the table */
+.card--table {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(31,43,58,0.035);
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), var(--surface));
+}
+
+/* Card header style for metrics or titled cards */
+.card-header {
+    padding: 1rem 1.25rem;
+    background: var(--card-header-bg);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.card-header h3, .card-header h4 { margin: 0; color: var(--text); }
+
+/* Status badges refinements */
+.status-badge {
+    display: inline-block;
+    min-width: 76px;
+    text-align: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.status-badge.active { background: #e6f6ea; color: #2a8a3a; }
+.status-badge.under-repair { background: #fdecea; color: #c52b2b; }
+.status-badge.inactive { background: #f1f3f5; color: #6b7380; }
+
+/* Table row subtle separation and padding adjustments */
+.card--table table thead th { background: var(--table-head-bg); }
+.card--table table td { padding: 16px 24px; }
+.card--table table thead th { padding: 14px 24px; }
+.card--table table tbody tr:hover { background: rgba(47,111,228,0.02); }
+
+/* Card header / titles use accent sparingly */
+.card .card-title, .page-header h1, .page-header h2 {
+    color: var(--text);
+}
+.card .card-subtitle, .small-muted { color: var(--muted); }
+
+/* Card header accent */
+.card-header, .card .card-title-accent {
+    background: var(--card-header-bg);
+    border-bottom: 1px solid var(--border);
+}
+.card .card-title-accent h5 { color: var(--accent); margin:0; }
+
+/* Links & interactive accents */
+a { color: var(--accent); }
+a:hover, a:focus { color: var(--accent-600); text-decoration: underline; }
+
+/* Highlighted elements */
+.badge {
+    background: var(--accent-weak);
+    color: var(--accent);
+}
+
+/* Table header tint and subtle separators */
+.table thead th {
+    background: var(--table-head-bg);
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+}
+.table tbody tr + tr td { border-top: 1px solid rgba(0,0,0,0.04); }
+
+/* Primary button and outline styles using accent */
+.btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+.btn-primary:hover, .btn-primary:focus {
+    background: var(--accent-600);
+    border-color: var(--accent-600);
+}
+.btn-outline-primary {
+    color: var(--accent);
+    border-color: var(--accent-600);
+}
+.btn-outline-primary:hover, .btn-outline-primary:focus {
+    background: var(--accent-weak);
+    color: var(--accent-600);
+}
+
+/* Status badges - more readable flat pills */
+.badge.bg-success { background: #dff6e6; color: #2a8a3a; font-weight:600; }
+.badge.bg-danger { background: #fdecea; color: #c52b2b; font-weight:600; }
+.badge.bg-warning { background: #fff4db; color: #b06b00; font-weight:600; }
+.badge.bg-secondary { background: #eef0f3; color: var(--muted); font-weight:600; }
+
+/* Slight top border tint for major sections */
+.section-tinted { border-top: 3px solid var(--accent-weak); padding-top: 1rem; }
+
+/* Buttons */
+.btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: none;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background: #265fcc;
+    border-color: #265fcc;
+}
+.btn-outline-secondary {
+    color: var(--muted);
+    border-color: var(--border);
+}
+
+/* Forms */
+.form-control {
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    padding: .56rem .6rem;
+    background: #fff;
+}
+.form-control:focus {
+    box-shadow: 0 0 0 4px var(--accent-weak);
+    border-color: var(--accent);
+}
+
+/* Tables */
+.table {
+    background: transparent;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.table thead th {
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+}
+.table tbody tr {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 0;
+    border-right: 0;
+}
+.table-hover tbody tr:hover {
+    background: linear-gradient(90deg, rgba(47,111,228,0.03), rgba(255,255,255,0));
+    cursor: pointer;
+}
+
+/* Badges and alerts */
+.badge {
+    font-size: .85rem;
+    background: var(--accent-weak);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: .25rem .6rem;
+    font-weight: 600;
+}
+.alert {
+    background: #f5f8ff;
+    border-left: 4px solid var(--accent);
+    color: var(--text);
+    padding: .85rem 1rem;
+    border-radius: 6px;
+}
+
+/* Utility */
+.muted { color: var(--muted); }
+.text-accent { color: var(--accent); }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .navbar { padding: .5rem; }
+    .card { padding: 1rem; }
+}
+
+/* Small helpers used by templates */
+.page-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
+.small-muted { color: var(--muted); font-size: .92rem; }
+
+/* Accessibility focus visible */
+:focus { outline: 3px solid rgba(47,111,228,0.12); outline-offset: 2px; }
+
+/* End of style */

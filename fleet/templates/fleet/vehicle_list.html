@@ -1,0 +1,60 @@
+{% extends 'fleet/base.html' %}
+{% block content %}
+<div class="page-header">
+  <h1>Vehicles</h1>
+  <a class="btn btn-primary" href="{% url 'fleet:vehicle_add' %}">Add Vehicle</a>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <form class="row g-2 align-items-center" method="get">
+      <div class="col-auto"><input name="q" value="{{ q }}" placeholder="Search" class="form-control"></div>
+      <div class="col-auto">
+        <select name="status" class="form-control">
+          <option value="">All Status</option>
+          <option value="Active" {% if status == 'Active' %}selected{% endif %}>Active</option>
+          <option value="Under Repair" {% if status == 'Under Repair' %}selected{% endif %}>Under Repair</option>
+          <option value="Inactive" {% if status == 'Inactive' %}selected{% endif %}>Inactive</option>
+        </select>
+      </div>
+      <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Filter</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead><tr><th>Reg No</th><th>Make</th><th>Model</th><th>Year</th><th>Mileage</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for v in vehicles %}
+          <tr>
+            <td><a href="{% url 'fleet:vehicle_detail' v.registration_number %}">{{ v.registration_number }}</a></td>
+            <td>{{ v.vehicle_make }}</td>
+            <td>{{ v.vehicle_model }}</td>
+            <td>{{ v.year }}</td>
+            <td>{{ v.mileage }}</td>
+            <td>
+              {% if v.status == 'Active' %}
+                <span class="badge bg-success">{{ v.status }}</span>
+              {% elif v.status == 'Under Repair' %}
+                <span class="badge bg-danger">{{ v.status }}</span>
+              {% else %}
+                <span class="badge bg-secondary">{{ v.status }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <a href="{% url 'fleet:vehicle_edit' v.registration_number %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              <a href="{% url 'fleet:vehicle_delete' v.registration_number %}" class="btn btn-sm btn-outline-danger confirm-delete">Delete</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7">No vehicles found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'fleet/base.html' %}
+{% block content %}
+<div class="page-header">
+  <h1>Dashboard</h1>
+</div>
+
+<div class="row">
+  <div class="col-md-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Total Vehicles</h5>
+        <h3>{{ total_vehicles }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Active Vehicles</h5>
+        <h3>{{ active_vehicles }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Under Repair</h5>
+        <h3>{{ repair_vehicles }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Total Maintenance Cost</h5>
+        <h4>₹ {{ total_maintenance_costs }}</h4>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card mt-4">
+  <div class="card-body">
+    <h4 class="mb-3">Upcoming Services <small class="small-muted">(7 days)</small></h4>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead><tr><th>Vehicle</th><th>Next Date</th><th>Type</th><th>Mechanic</th></tr></thead>
+        <tbody>
+          {% for s in upcoming_services %}
+          <tr>
+            <td><a href="{% url 'fleet:vehicle_detail' s.vehicle.registration_number %}">{{ s.vehicle }}</a></td>
+            <td>{{ s.next_service_date }}</td>
+            <td>{{ s.service_type }}</td>
+            <td>{{ s.mechanic }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4">No upcoming services.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
